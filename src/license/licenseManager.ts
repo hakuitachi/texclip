@@ -2,8 +2,8 @@ import { CreemLicenseClient, evaluateCreemPayload } from "./creemClient.js";
 
 export const TEXCLIP_CREEM_CONFIG = {
   apiBaseUrl: "https://api.creem.io",
-  productId: "prod_texclip_pro_lifetime",
-  checkoutUrl: "https://www.creem.io/payment/prod_texclip_pro_lifetime",
+  productId: "prod_2qJAYnWdqCOfSoBs7Z5G8l",
+  checkoutUrl: "https://www.creem.io/payment/prod_2qJAYnWdqCOfSoBs7Z5G8l",
   priceLabel: "$15 one-time lifetime",
 } as const;
 

@@ -177,7 +177,7 @@ test("7. Creem License Manager HTTP contract & Free/Pro entitlement gating", asy
         res.statusCode = 200;
         res.end(JSON.stringify({
           status: "active",
-          product_id: mode === "wrong_product" ? "prod_other_app" : "prod_texclip_pro_lifetime",
+          product_id: mode === "wrong_product" ? "prod_other_app" : "prod_2qJAYnWdqCOfSoBs7Z5G8l",
           instance: { id: "inst_abc123", status: "active" },
         }));
         return;
@@ -192,7 +192,7 @@ test("7. Creem License Manager HTTP contract & Free/Pro entitlement gating", asy
         res.statusCode = 200;
         res.end(JSON.stringify({
           status: "active",
-          product_id: "prod_texclip_pro_lifetime",
+          product_id: "prod_2qJAYnWdqCOfSoBs7Z5G8l",
           instance: { id: "inst_abc123", status: "active" },
         }));
         return;
@@ -216,7 +216,7 @@ test("7. Creem License Manager HTTP contract & Free/Pro entitlement gating", asy
     const mgr = new LicenseManager({
       storage: createMemoryStorageAdapter(),
       apiBaseUrl: baseUrl,
-      productId: "prod_texclip_pro_lifetime",
+      productId: "prod_2qJAYnWdqCOfSoBs7Z5G8l",
       nowFn: () => fakeNow,
     });
 
