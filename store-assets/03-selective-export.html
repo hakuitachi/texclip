@@ -1,0 +1,219 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1280px;
+    height: 800px;
+    overflow: hidden;
+    font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+    background: radial-gradient(1100px 620px at 14% -8%, #1e1b4b 0%, #0b1120 55%, #070b14 100%);
+    color: #f8fafc;
+    -webkit-font-smoothing: antialiased;
+  }
+  .canvas {
+    width: 1280px;
+    height: 800px;
+    padding: 36px 46px 26px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 24px;
+  }
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #38bdf8;
+    background: rgba(56, 189, 248, 0.12);
+    border: 1px solid rgba(56, 189, 248, 0.28);
+    padding: 5px 12px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+  }
+  h1 {
+    font-size: 36px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.12;
+    color: #ffffff;
+  }
+  h1 .hl {
+    background: linear-gradient(90deg, #818cf8, #38bdf8);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .sub {
+    margin-top: 6px;
+    font-size: 15.5px;
+    color: #94a3b8;
+    max-width: 780px;
+  }
+  .brand-chip {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 12px;
+    padding: 9px 14px;
+    flex-shrink: 0;
+  }
+  .brand-chip .name { font-size: 15px; font-weight: 700; color: #fff; }
+  .brand-chip .tag { font-size: 11px; color: #94a3b8; }
+  .ftr {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-top: 1px solid rgba(148, 163, 184, 0.16);
+    padding-top: 13px;
+    font-size: 12.5px;
+    color: #94a3b8;
+  }
+  .ftr-left { display: flex; gap: 26px; align-items: center; }
+  .ck { color: #38bdf8; font-weight: 800; margin-right: 6px; }
+  .mono { font-family: "JetBrains Mono", "Fira Code", Consolas, monospace; }
+
+  .grid3 {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 0.95fr 1.05fr 1fr;
+    gap: 18px;
+    margin: 20px 0 16px;
+  }
+  .card {
+    background: #111827;
+    border: 1px solid rgba(148,163,184,0.22);
+    border-radius: 15px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    box-shadow: 0 20px 44px rgba(0,0,0,0.38);
+  }
+  .card-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 14px;
+    font-weight: 700;
+    color: #ffffff;
+  }
+  .pill {
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: rgba(99, 102, 241, 0.2);
+    color: #a5b4fc;
+  }
+  .pick-item {
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 10px;
+    padding: 10px 12px;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+  }
+  .pick-item.sel { border-color: #6366f1; background: rgba(79,70,229,0.16); }
+  .box { width: 17px; height: 17px; border-radius: 4px; border: 1.5px solid #64748b; flex-shrink: 0; margin-top: 2px; display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:800; }
+  .sel .box { background: #6366f1; border-color: #6366f1; color: #fff; }
+  .code-block {
+    background: #090d16;
+    border: 1px solid #1e293b;
+    border-radius: 11px;
+    padding: 13px 14px;
+    font-size: 11.4px;
+    line-height: 1.55;
+    color: #e2e8f0;
+    flex: 1;
+    overflow: hidden;
+  }
+  .kw { color: #818cf8; }
+  .str { color: #38bdf8; }
+  .cm { color: #64748b; }
+  .gr { color: #34d399; }
+</style></head><body>
+<div class="canvas">
+  <div class="top">
+    <div>
+      <div class="eyebrow">SELECTIVE TURN PICKER + MULTI-FORMAT ENGINE</div>
+      <h1>Pick Only the Turns You Need. <span class="hl">Export Anywhere.</span></h1>
+      <p class="sub">Filter out noisy follow-up prompts, keep exact assistant derivations, and export directly to Overleaf-ready LaTeX (.tex) or Obsidian Vault Markdown (.md) with YAML frontmatter.</p>
+    </div>
+    <div class="brand-chip"><svg width="30" height="30" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="15" fill="url(#lg)"/>
+  <path d="M15 19H39M27 19V47" stroke="#fff" stroke-width="5.5" stroke-linecap="round"/>
+  <path d="M38 29L49 45M49 29L38 45" stroke="#38BDF8" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="49" cy="17" r="3" fill="#38BDF8"/>
+  <defs><linearGradient id="lg" x1="0" y1="0" x2="64" y2="64"><stop stop-color="#4F46E5"/><stop offset="1" stop-color="#0F172A"/></linearGradient></defs>
+</svg><div><div class="name">TeXClip</div><div class="tag">.docx · .tex · .md</div></div></div>
+  </div>
+
+  <div class="grid3">
+    <div class="card">
+      <div class="card-title"><span>1. Selective Turn Picker</span><span class="pill">3 / 4 Selected</span></div>
+      <div class="pick-item"><div class="box"></div><div><div style="font-size:12px;font-weight:700;color:#94a3b8;">Prompt #1 (Skipped)</div><div style="font-size:11.5px;color:#64748b;">"Briefly remind me of Maxwell's laws..."</div></div></div>
+      <div class="pick-item sel"><div class="box">✓</div><div><div style="font-size:12px;font-weight:700;color:#fff;">Assistant #2 · <span style="color:#38bdf8;">4 eq · 2 cite</span></div><div style="font-size:11.5px;color:#cbd5e1;">Differential form of Gauss &amp; Faraday laws</div></div></div>
+      <div class="pick-item sel"><div class="box">✓</div><div><div style="font-size:12px;font-weight:700;color:#fff;">Assistant #4 · <span style="color:#38bdf8;">2 eq · 1 tbl</span></div><div style="font-size:11.5px;color:#cbd5e1;">Comparison table &amp; wave equation derivation</div></div></div>
+      <div class="pick-item sel"><div class="box">✓</div><div><div style="font-size:12px;font-weight:700;color:#fff;">References · <span style="color:#34d399;">3 links</span></div><div style="font-size:11.5px;color:#cbd5e1;">Perplexity &amp; arXiv citation links preserved</div></div></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span>2. Publication LaTeX (.tex)</span><span class="pill">Overleaf Ready</span></div>
+      <div class="code-block mono">
+        <span class="cm">% Exported locally with TeXClip</span><br/>
+        <span class="kw">\documentclass</span>[11pt]{article}<br/>
+        <span class="kw">\usepackage</span>{amsmath,amssymb,booktabs}<br/>
+        <span class="kw">\usepackage</span>{listings,hyperref}<br/><br/>
+        <span class="kw">\begin</span>{equation}<br/>
+        &nbsp;&nbsp;<span class="str">\nabla \times \mathbf{E} = -\frac{\partial \mathbf{B}}{\partial t}</span><br/>
+        <span class="kw">\end</span>{equation}<br/><br/>
+        <span class="kw">\begin</span>{tabular}{lll}<br/>
+        <span class="kw">\toprule</span><br/>
+        <span class="kw">\textbf</span>{Law} &amp; <span class="kw">\textbf</span>{Form} &amp; <span class="kw">\textbf</span>{Source} \\<br/>
+        <span class="kw">\midrule</span><br/>
+        Gauss &amp; $\nabla \cdot \mathbf{E} = \rho/\varepsilon_0$ &amp; <span class="gr">\cite{ref1}</span> \\<br/>
+        <span class="kw">\bottomrule</span><br/>
+        <span class="kw">\end</span>{tabular}
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span>3. Obsidian Vault (.md)</span><span class="pill">YAML + $Math$</span></div>
+      <div class="code-block mono">
+        <span class="cm">---</span><br/>
+        <span class="kw">title:</span> <span class="str">"Maxwell's Equations"</span><br/>
+        <span class="kw">source:</span> perplexity<br/>
+        <span class="kw">exported:</span> 2026-12-26<br/>
+        <span class="kw">tags:</span> [ai-research, physics, texclip]<br/>
+        <span class="cm">---</span><br/><br/>
+        <span class="gr">## Differential Form</span><br/>
+        Gauss's law: $\nabla \cdot \mathbf{E} = \frac{\rho}{\varepsilon_0}$<br/><br/>
+        $$<br/>
+        <span class="str">\nabla \times \mathbf{E} = -\frac{\partial \mathbf{B}}{\partial t}</span><br/>
+        $$<br/><br/>
+        <span class="gr">## References</span><br/>
+        - [1] [Feynman Lectures](https://...)
+      </div>
+    </div>
+  </div>
+
+  <div class="ftr">
+    <div class="ftr-left">
+      <span><span class="ck">✓</span>booktabs Tables &amp; lstlisting Code</span>
+      <span><span class="ck">✓</span>Normalized $...$ &amp; $$...$$ Delimiters</span>
+      <span><span class="ck">✓</span>Preserves Perplexity &amp; ChatGPT Citations</span>
+    </div>
+    <span>Built for Researchers, Engineers &amp; Analysts</span>
+  </div>
+</div>
+</body></html>

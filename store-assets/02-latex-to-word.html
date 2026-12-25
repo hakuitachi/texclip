@@ -1,0 +1,236 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1280px;
+    height: 800px;
+    overflow: hidden;
+    font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+    background: radial-gradient(1100px 620px at 14% -8%, #1e1b4b 0%, #0b1120 55%, #070b14 100%);
+    color: #f8fafc;
+    -webkit-font-smoothing: antialiased;
+  }
+  .canvas {
+    width: 1280px;
+    height: 800px;
+    padding: 36px 46px 26px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 24px;
+  }
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #38bdf8;
+    background: rgba(56, 189, 248, 0.12);
+    border: 1px solid rgba(56, 189, 248, 0.28);
+    padding: 5px 12px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+  }
+  h1 {
+    font-size: 36px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.12;
+    color: #ffffff;
+  }
+  h1 .hl {
+    background: linear-gradient(90deg, #818cf8, #38bdf8);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .sub {
+    margin-top: 6px;
+    font-size: 15.5px;
+    color: #94a3b8;
+    max-width: 780px;
+  }
+  .brand-chip {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 12px;
+    padding: 9px 14px;
+    flex-shrink: 0;
+  }
+  .brand-chip .name { font-size: 15px; font-weight: 700; color: #fff; }
+  .brand-chip .tag { font-size: 11px; color: #94a3b8; }
+  .ftr {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-top: 1px solid rgba(148, 163, 184, 0.16);
+    padding-top: 13px;
+    font-size: 12.5px;
+    color: #94a3b8;
+  }
+  .ftr-left { display: flex; gap: 26px; align-items: center; }
+  .ck { color: #38bdf8; font-weight: 800; margin-right: 6px; }
+  .mono { font-family: "JetBrains Mono", "Fira Code", Consolas, monospace; }
+
+  .compare {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 26px;
+    margin: 20px 0 16px;
+  }
+  .panel {
+    border-radius: 16px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 22px 54px rgba(0,0,0,0.42);
+  }
+  .panel.bad { background: #1e293b; border: 1.5px solid rgba(248, 113, 113, 0.45); }
+  .panel.good { background: #ffffff; color: #0f172a; border: 1.5px solid #38bdf8; }
+  .pbar {
+    padding: 12px 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .bad .pbar { background: rgba(239, 68, 68, 0.14); color: #fca5a5; border-bottom: 1px solid rgba(248,113,113,0.22); }
+  .good .pbar { background: #eef2ff; color: #3730a3; border-bottom: 1px solid #c7d2fe; }
+  .pbody { padding: 20px 22px; flex: 1; display: flex; flex-direction: column; gap: 14px; }
+  .broken-box {
+    background: #0f172a;
+    border: 1px dashed #ef4444;
+    border-radius: 10px;
+    padding: 14px;
+    font-family: Consolas, monospace;
+    font-size: 12.5px;
+    color: #fca5a5;
+    line-height: 1.6;
+  }
+  .word-ribbon {
+    display: flex;
+    gap: 14px;
+    font-size: 11px;
+    color: #475569;
+    background: #f1f5f9;
+    border-radius: 8px;
+    padding: 7px 12px;
+    border: 1px solid #e2e8f0;
+  }
+  .word-ribbon .act { color: #2563eb; font-weight: 700; }
+  .omml-box {
+    border: 2px solid #2563eb;
+    background: #f8fafc;
+    border-radius: 10px;
+    padding: 15px 16px;
+    text-align: center;
+    font-family: "Cambria Math", Georgia, serif;
+    font-size: 20px;
+    color: #0f172a;
+    position: relative;
+  }
+  .omml-pill {
+    position: absolute;
+    top: -11px;
+    left: 14px;
+    background: #2563eb;
+    color: #ffffff;
+    font-family: -apple-system, sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 9px;
+    border-radius: 999px;
+  }
+  .xml-snip {
+    background: #0f172a;
+    color: #7dd3fc;
+    border-radius: 9px;
+    padding: 11px 13px;
+    font-size: 11.5px;
+    line-height: 1.5;
+  }
+  .note-list { list-style: none; display: flex; flex-direction: column; gap: 7px; font-size: 13px; }
+  .bad .note-list li { color: #cbd5e1; }
+  .good .note-list li { color: #334155; }
+</style></head><body>
+<div class="canvas">
+  <div class="top">
+    <div>
+      <div class="eyebrow">NATIVE MICROSOFT WORD OMML ENGINE</div>
+      <h1>Before vs. After: <span class="hl">Editable Word Equations</span></h1>
+      <p class="sub">TeXClip converts raw KaTeX &amp; MathJax LaTeX directly into Microsoft Word's native Office Math Markup Language (&lt;m:oMath&gt;)—no screenshots, no broken Unicode, 100% click-to-edit in Word.</p>
+    </div>
+    <div class="brand-chip"><svg width="30" height="30" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="15" fill="url(#lg)"/>
+  <path d="M15 19H39M27 19V47" stroke="#fff" stroke-width="5.5" stroke-linecap="round"/>
+  <path d="M38 29L49 45M49 29L38 45" stroke="#38BDF8" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="49" cy="17" r="3" fill="#38BDF8"/>
+  <defs><linearGradient id="lg" x1="0" y1="0" x2="64" y2="64"><stop stop-color="#4F46E5"/><stop offset="1" stop-color="#0F172A"/></linearGradient></defs>
+</svg><div><div class="name">TeXClip</div><div class="tag">LaTeX → OMML</div></div></div>
+  </div>
+
+  <div class="compare">
+    <div class="panel bad">
+      <div class="pbar"><span>✕ Standard Copy-Paste into Word</span><span>Broken Formatting</span></div>
+      <div class="pbody">
+        <div class="broken-box">
+          ∇⋅E=ρε0  \nabla \cdot \mathbf{E} = \frac{\rho}{\varepsilon_0}<br/>
+          Attention(Q,K,V)=softmax(QKTdk)V<br/>
+          | Layer | Complexity | | --- | --- | | Self-Attention | O(n^2 d) |<br/>
+          Copy code python import numpy as np...
+        </div>
+        <ul class="note-list">
+          <li>✕ Equations paste as garbled plain text or duplicate raw LaTeX</li>
+          <li>✕ Fractions, roots, matrices, and Greek limits collapse onto one line</li>
+          <li>✕ Markdown tables lose borders and header alignment</li>
+          <li>✕ "Copy code" UI buttons pollute pasted snippets</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="panel good">
+      <div class="pbar"><span>✓ TeXClip One-Click .docx Export</span><span>Native Word Equation</span></div>
+      <div class="pbody">
+        <div class="word-ribbon">
+          <span>Home</span><span>Insert</span><span>Layout</span><span class="act">Equation Tools (OMML)</span><span>References</span>
+        </div>
+        <div class="omml-box">
+          <span class="omml-pill">Editable Word Equation Object</span>
+          ∇ · <b>E</b> = <span style="display:inline-flex;flex-direction:column;vertical-align:middle;font-size:16px;line-height:1.1;"><span style="border-bottom:1.5px solid #0f172a;padding:0 5px;"><i>ρ</i></span><span><i>ε</i><sub>0</sub></span></span>
+          &nbsp;&nbsp;&nbsp;&nbsp;
+          <i>e<sup>iπ</sup></i> + 1 = 0
+        </div>
+        <div class="xml-snip mono">
+          &lt;m:oMathPara&gt;&lt;m:oMath&gt;<br/>
+          &nbsp;&nbsp;&lt;m:f&gt;&lt;m:num&gt;&lt;m:r&gt;&lt;m:t&gt;ρ&lt;/m:t&gt;&lt;/m:r&gt;&lt;/m:num&gt;&lt;m:den&gt;&lt;m:sSub&gt;ε₀&lt;/m:sSub&gt;&lt;/m:den&gt;&lt;/m:f&gt;<br/>
+          &lt;/m:oMath&gt;&lt;/m:oMathPara&gt;
+        </div>
+        <ul class="note-list">
+          <li><b style="color:#059669">✓</b> Fractions, roots, sums, integrals &amp; matrices stay fully editable</li>
+          <li><b style="color:#059669">✓</b> Styled Word tables, shaded code blocks &amp; clickable hyperlinks</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="ftr">
+    <div class="ftr-left">
+      <span><span class="ck">✓</span>Works in Word 2016–365, WPS &amp; LibreOffice</span>
+      <span><span class="ck">✓</span>Zero Cloud API Required</span>
+      <span><span class="ck">✓</span>Valid OOXML .docx Archive</span>
+    </div>
+    <span>Pure Client-Side TypeScript Engine</span>
+  </div>
+</div>
+</body></html>

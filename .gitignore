@@ -1,0 +1,5 @@
+node_modules/
+dist-chrome/
+dist-firefox/
+releases/*.zip
+.DS_Store

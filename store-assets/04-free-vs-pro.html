@@ -1,0 +1,185 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1280px;
+    height: 800px;
+    overflow: hidden;
+    font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+    background: radial-gradient(1100px 620px at 14% -8%, #1e1b4b 0%, #0b1120 55%, #070b14 100%);
+    color: #f8fafc;
+    -webkit-font-smoothing: antialiased;
+  }
+  .canvas {
+    width: 1280px;
+    height: 800px;
+    padding: 36px 46px 26px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 24px;
+  }
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #38bdf8;
+    background: rgba(56, 189, 248, 0.12);
+    border: 1px solid rgba(56, 189, 248, 0.28);
+    padding: 5px 12px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+  }
+  h1 {
+    font-size: 36px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.12;
+    color: #ffffff;
+  }
+  h1 .hl {
+    background: linear-gradient(90deg, #818cf8, #38bdf8);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .sub {
+    margin-top: 6px;
+    font-size: 15.5px;
+    color: #94a3b8;
+    max-width: 780px;
+  }
+  .brand-chip {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 12px;
+    padding: 9px 14px;
+    flex-shrink: 0;
+  }
+  .brand-chip .name { font-size: 15px; font-weight: 700; color: #fff; }
+  .brand-chip .tag { font-size: 11px; color: #94a3b8; }
+  .ftr {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-top: 1px solid rgba(148, 163, 184, 0.16);
+    padding-top: 13px;
+    font-size: 12.5px;
+    color: #94a3b8;
+  }
+  .ftr-left { display: flex; gap: 26px; align-items: center; }
+  .ck { color: #38bdf8; font-weight: 800; margin-right: 6px; }
+  .mono { font-family: "JetBrains Mono", "Fira Code", Consolas, monospace; }
+
+  .pricing {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1fr 1.15fr;
+    gap: 28px;
+    margin: 22px 0 18px;
+    align-items: stretch;
+  }
+  .tier {
+    border-radius: 18px;
+    padding: 26px 28px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .tier.free {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(148,163,184,0.24);
+  }
+  .tier.pro {
+    background: linear-gradient(155deg, rgba(79,70,229,0.24) 0%, rgba(14,165,233,0.14) 100%);
+    border: 2px solid #6366f1;
+    box-shadow: 0 24px 60px rgba(79, 70, 229, 0.3);
+  }
+  .t-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+  .t-name { font-size: 22px; font-weight: 800; color: #ffffff; }
+  .t-badge { font-size: 11px; font-weight: 800; padding: 4px 10px; border-radius: 999px; background: #4f46e5; color: #ffffff; letter-spacing: 0.05em; }
+  .price { font-size: 46px; font-weight: 900; letter-spacing: -0.03em; color: #ffffff; margin: 6px 0 4px; }
+  .price span { font-size: 16px; font-weight: 500; color: #94a3b8; }
+  .t-desc { font-size: 13.5px; color: #cbd5e1; margin-bottom: 18px; }
+  .feat-list { list-style: none; display: flex; flex-direction: column; gap: 11px; font-size: 14px; color: #e2e8f0; }
+  .feat-list li { display: flex; align-items: center; gap: 10px; }
+  .ic { width: 20px; height: 20px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 800; flex-shrink: 0; }
+  .free .ic { background: rgba(148,163,184,0.2); color: #cbd5e1; }
+  .pro .ic { background: #38bdf8; color: #0f172a; }
+  .tier-foot {
+    margin-top: 18px;
+    padding-top: 14px;
+    border-top: 1px solid rgba(148,163,184,0.18);
+    font-size: 12.5px;
+    color: #94a3b8;
+  }
+</style></head><body>
+<div class="canvas">
+  <div class="top">
+    <div>
+      <div class="eyebrow">SIMPLE PRICING · NO SUBSCRIPTION REQUIRED</div>
+      <h1>Free for Daily Copying. <span class="hl">$15 Lifetime</span> for Full Threads.</h1>
+      <p class="sub">Try TeXClip free with unlimited single-message clean Markdown &amp; LaTeX copy. Upgrade once via Creem License Key to unlock unlimited full-thread Word OMML &amp; Overleaf exports forever.</p>
+    </div>
+    <div class="brand-chip"><svg width="30" height="30" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="15" fill="url(#lg)"/>
+  <path d="M15 19H39M27 19V47" stroke="#fff" stroke-width="5.5" stroke-linecap="round"/>
+  <path d="M38 29L49 45M49 29L38 45" stroke="#38BDF8" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="49" cy="17" r="3" fill="#38BDF8"/>
+  <defs><linearGradient id="lg" x1="0" y1="0" x2="64" y2="64"><stop stop-color="#4F46E5"/><stop offset="1" stop-color="#0F172A"/></linearGradient></defs>
+</svg><div><div class="name">TeXClip</div><div class="tag">Creem License Key</div></div></div>
+  </div>
+
+  <div class="pricing">
+    <div class="tier free">
+      <div>
+        <div class="t-top"><span class="t-name">TeXClip Free</span><span style="font-size:12px;color:#94a3b8;font-weight:600;">No Account Needed</span></div>
+        <div class="price">$0 <span>forever</span></div>
+        <p class="t-desc">Perfect for quick single-response clean copy from ChatGPT, Claude, and Perplexity.</p>
+        <ul class="feat-list">
+          <li><span class="ic">✓</span>Unlimited single-message clean Markdown &amp; LaTeX copy</li>
+          <li><span class="ic">✓</span>KaTeX &amp; MathJax raw TeX extraction (zero UI clutter)</li>
+          <li><span class="ic">✓</span>Up to 3 single-message .docx / .tex file exports per day</li>
+          <li><span class="ic">✓</span>100% browser-local privacy (zero server uploads)</li>
+        </ul>
+      </div>
+      <div class="tier-foot">Install free on Chrome, Firefox &amp; Edge</div>
+    </div>
+
+    <div class="tier pro">
+      <div>
+        <div class="t-top"><span class="t-name">TeXClip Pro</span><span class="t-badge">ONE-TIME LIFETIME</span></div>
+        <div class="price">$15 <span>one-time · no subscription</span></div>
+        <p class="t-desc">Built for researchers, STEM students, engineers, and analysts exporting full threads into papers &amp; notes.</p>
+        <ul class="feat-list">
+          <li><span class="ic">✓</span><b>Unlimited full-thread &amp; multi-turn export</b> across all 3 platforms</li>
+          <li><span class="ic">✓</span><b>Native Word (.docx) OMML equations</b> — 100% editable in MS Word</li>
+          <li><span class="ic">✓</span><b>Publication LaTeX (.tex)</b> with booktabs tables &amp; bibliography</li>
+          <li><span class="ic">✓</span><b>Obsidian (.md)</b> with YAML frontmatter, tags &amp; normalized $Math$</li>
+          <li><span class="ic">✓</span>Instant Creem License Key activation · 7-day offline grace</li>
+        </ul>
+      </div>
+      <div class="tier-foot" style="color:#e0f2fe;font-weight:600;">Instant activation inside the extension popup · Zero API key bundled</div>
+    </div>
+  </div>
+
+  <div class="ftr">
+    <div class="ftr-left">
+      <span><span class="ck">✓</span>100% Local Processing</span>
+      <span><span class="ck">✓</span>Zero Telemetry or Ads</span>
+      <span><span class="ck">✓</span>Pay Once, Own Forever</span>
+    </div>
+    <span>Powered by Creem Licensing</span>
+  </div>
+</div>
+</body></html>

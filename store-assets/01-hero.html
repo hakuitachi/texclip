@@ -1,0 +1,359 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1280px;
+    height: 800px;
+    overflow: hidden;
+    font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+    background: radial-gradient(1100px 620px at 14% -8%, #1e1b4b 0%, #0b1120 55%, #070b14 100%);
+    color: #f8fafc;
+    -webkit-font-smoothing: antialiased;
+  }
+  .canvas {
+    width: 1280px;
+    height: 800px;
+    padding: 36px 46px 26px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 24px;
+  }
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #38bdf8;
+    background: rgba(56, 189, 248, 0.12);
+    border: 1px solid rgba(56, 189, 248, 0.28);
+    padding: 5px 12px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+  }
+  h1 {
+    font-size: 36px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.12;
+    color: #ffffff;
+  }
+  h1 .hl {
+    background: linear-gradient(90deg, #818cf8, #38bdf8);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .sub {
+    margin-top: 6px;
+    font-size: 15.5px;
+    color: #94a3b8;
+    max-width: 780px;
+  }
+  .brand-chip {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 12px;
+    padding: 9px 14px;
+    flex-shrink: 0;
+  }
+  .brand-chip .name { font-size: 15px; font-weight: 700; color: #fff; }
+  .brand-chip .tag { font-size: 11px; color: #94a3b8; }
+  .ftr {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-top: 1px solid rgba(148, 163, 184, 0.16);
+    padding-top: 13px;
+    font-size: 12.5px;
+    color: #94a3b8;
+  }
+  .ftr-left { display: flex; gap: 26px; align-items: center; }
+  .ck { color: #38bdf8; font-weight: 800; margin-right: 6px; }
+  .mono { font-family: "JetBrains Mono", "Fira Code", Consolas, monospace; }
+
+  .stage {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1.45fr 0.92fr;
+    gap: 24px;
+    margin: 20px 0 16px;
+    align-items: stretch;
+  }
+  .win {
+    background: #ffffff;
+    color: #0f172a;
+    border-radius: 16px;
+    border: 1px solid rgba(255,255,255,0.18);
+    box-shadow: 0 24px 60px rgba(0,0,0,0.45);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .win-bar {
+    height: 38px;
+    background: #f1f5f9;
+    border-bottom: 1px solid #e2e8f0;
+    padding: 0 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .dots { display: flex; gap: 7px; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; }
+  .url-pill {
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    padding: 3px 14px;
+    font-size: 11.5px;
+    color: #475569;
+    font-weight: 500;
+  }
+  .chat-body {
+    padding: 20px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    flex: 1;
+  }
+  .msg-user {
+    align-self: flex-end;
+    background: #eef2ff;
+    color: #1e1b4b;
+    padding: 9px 14px;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 500;
+  }
+  .msg-ai {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 16px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+  }
+  .msg-ai h3 { font-size: 15px; font-weight: 700; color: #0f172a; }
+  .msg-ai p { font-size: 12.8px; color: #334155; line-height: 1.5; }
+  .eq-box {
+    background: #ffffff;
+    border: 1.5px solid #c7d2fe;
+    border-radius: 10px;
+    padding: 12px 16px;
+    text-align: center;
+    font-family: "Cambria Math", "Times New Roman", Georgia, serif;
+    font-size: 18px;
+    color: #0f172a;
+    position: relative;
+  }
+  .eq-tag {
+    position: absolute;
+    right: 10px;
+    top: 8px;
+    font-family: -apple-system, sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    color: #4f46e5;
+    background: #eef2ff;
+    padding: 2px 7px;
+    border-radius: 999px;
+  }
+  .mini-tbl {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+  }
+  .mini-tbl th {
+    background: #eef2ff;
+    color: #1e293b;
+    text-align: left;
+    padding: 7px 10px;
+    border: 1px solid #cbd5e1;
+  }
+  .mini-tbl td {
+    padding: 6px 10px;
+    border: 1px solid #e2e8f0;
+    color: #334155;
+  }
+  .popup-card {
+    background: #ffffff;
+    color: #0f172a;
+    border-radius: 16px;
+    border: 1.5px solid #818cf8;
+    box-shadow: 0 24px 60px rgba(79, 70, 229, 0.35);
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .p-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #e2e8f0;
+  }
+  .p-badge {
+    font-size: 10.5px;
+    font-weight: 700;
+    color: #047857;
+    background: #ecfdf5;
+    padding: 3px 9px;
+    border-radius: 999px;
+  }
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin: 12px 0;
+  }
+  .st {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 9px;
+    padding: 9px 6px;
+    text-align: center;
+  }
+  .st b { display: block; font-size: 17px; color: #0f172a; }
+  .st span { font-size: 10.5px; color: #64748b; }
+  .fmt-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .fmt {
+    border: 1.5px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 10px 9px;
+  }
+  .fmt.on { border-color: #4f46e5; background: #eef2ff; }
+  .fmt b { display: block; font-size: 12.5px; color: #0f172a; }
+  .fmt.on b { color: #4f46e5; }
+  .fmt span { font-size: 10.5px; color: #64748b; }
+  .turn-row {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    background: #f8fafc;
+    border: 1px solid #c7d2fe;
+    border-radius: 9px;
+    padding: 9px 10px;
+    margin-bottom: 8px;
+    font-size: 12px;
+  }
+  .chk {
+    width: 16px; height: 16px; border-radius: 4px; background: #4f46e5; color: #fff;
+    display: inline-flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 800;
+  }
+  .cta-row { display: grid; grid-template-columns: 1fr 1.4fr; gap: 8px; margin-top: 8px; }
+  .btn-s { text-align: center; padding: 11px; border-radius: 10px; border: 1px solid #cbd5e1; background: #f8fafc; font-weight: 700; font-size: 13px; color: #0f172a; }
+  .btn-p { text-align: center; padding: 11px; border-radius: 10px; background: linear-gradient(135deg, #4f46e5, #4338ca); font-weight: 700; font-size: 13px; color: #fff; }
+</style></head><body>
+<div class="canvas">
+  <div class="top">
+    <div>
+      <div class="eyebrow">CHATGPT · CLAUDE · PERPLEXITY → WORD &amp; LATEX</div>
+      <h1>One-Click <span class="hl">Lossless AI Chat Export</span><br/>With Native Editable Word Equations</h1>
+      <p class="sub">Stop fixing broken LaTeX, mangled Markdown tables, and stripped citations. TeXClip extracts raw KaTeX/MathJax TeX locally and exports clean Word (.docx OMML), LaTeX (.tex), and Obsidian (.md).</p>
+    </div>
+    <div class="brand-chip"><svg width="30" height="30" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="15" fill="url(#lg)"/>
+  <path d="M15 19H39M27 19V47" stroke="#fff" stroke-width="5.5" stroke-linecap="round"/>
+  <path d="M38 29L49 45M49 29L38 45" stroke="#38BDF8" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="49" cy="17" r="3" fill="#38BDF8"/>
+  <defs><linearGradient id="lg" x1="0" y1="0" x2="64" y2="64"><stop stop-color="#4F46E5"/><stop offset="1" stop-color="#0F172A"/></linearGradient></defs>
+</svg><div><div class="name">TeXClip</div><div class="tag">Manifest V3 · Local</div></div></div>
+  </div>
+
+  <div class="stage">
+    <div class="win">
+      <div class="win-bar">
+        <div class="dots"><span class="dot" style="background:#ef4444"></span><span class="dot" style="background:#f59e0b"></span><span class="dot" style="background:#10b981"></span></div>
+        <div class="url-pill">chatgpt.com/c/transformer-attention-derivation</div>
+        <div style="font-size:11px;font-weight:700;color:#4f46e5;">TeXClip Ready</div>
+      </div>
+      <div class="chat-body">
+        <div class="msg-user">Derive scaled dot-product attention and compare complexity with RNNs.</div>
+        <div class="msg-ai">
+          <h3>Scaled Dot-Product Attention</h3>
+          <p>Given query, key, and value matrices <i>Q, K, V</i> with key dimension <i>d<sub>k</sub></i>, attention weights are normalized via softmax <span style="color:#2563eb;font-weight:600">[1]</span>:</p>
+          <div class="eq-box">
+            <span class="eq-tag">KaTeX Raw TeX Captured</span>
+            Attention(<i>Q, K, V</i>) = softmax<span style="font-size:22px">(</span> <span style="display:inline-flex;flex-direction:column;vertical-align:middle;font-size:15px;line-height:1.1;"><span style="border-bottom:1.5px solid #0f172a;padding:0 6px;"><i>Q K<sup>T</sup></i></span><span>√<i>d<sub>k</sub></i></span></span> <span style="font-size:22px">)</span> <i>V</i>
+          </div>
+          <table class="mini-tbl">
+            <thead><tr><th>Layer Type</th><th>Complexity / Layer</th><th>Sequential Ops</th></tr></thead>
+            <tbody>
+              <tr><td><b>Self-Attention</b></td><td><i>O</i>(<i>n</i><sup>2</sup> · <i>d</i>)</td><td><i>O</i>(1)</td></tr>
+              <tr><td><b>Recurrent (RNN)</b></td><td><i>O</i>(<i>n</i> · <i>d</i><sup>2</sup>)</td><td><i>O</i>(<i>n</i>)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="popup-card">
+      <div>
+        <div class="p-head">
+          <div style="display:flex;align-items:center;gap:8px;"><svg width="30" height="30" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="15" fill="url(#lg)"/>
+  <path d="M15 19H39M27 19V47" stroke="#fff" stroke-width="5.5" stroke-linecap="round"/>
+  <path d="M38 29L49 45M49 29L38 45" stroke="#38BDF8" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="49" cy="17" r="3" fill="#38BDF8"/>
+  <defs><linearGradient id="lg" x1="0" y1="0" x2="64" y2="64"><stop stop-color="#4F46E5"/><stop offset="1" stop-color="#0F172A"/></linearGradient></defs>
+</svg><div><div style="font-weight:800;font-size:15px;">TeXClip <span style="background:linear-gradient(135deg,#4f46e5,#0ea5e9);color:#fff;font-size:10px;padding:2px 6px;border-radius:999px;margin-left:4px;">PRO</span></div><div style="font-size:11px;color:#64748b;">100% Local · Zero Backend</div></div></div>
+          <span class="p-badge">● ChatGPT</span>
+        </div>
+
+        <div class="stats-grid">
+          <div class="st"><b>8</b><span>Equations</span></div>
+          <div class="st"><b>2</b><span>Tables</span></div>
+          <div class="st"><b>1</b><span>Code</span></div>
+          <div class="st"><b>4</b><span>Citations</span></div>
+        </div>
+
+        <div style="font-size:10.5px;font-weight:700;color:#64748b;text-transform:uppercase;margin-bottom:6px;">Export Format</div>
+        <div class="fmt-grid">
+          <div class="fmt on"><b>Word .docx</b><span>Editable OMML</span></div>
+          <div class="fmt"><b>LaTeX .tex</b><span>Overleaf Ready</span></div>
+          <div class="fmt"><b>Obsidian .md</b><span>YAML + $Math$</span></div>
+        </div>
+
+        <div style="font-size:10.5px;font-weight:700;color:#64748b;text-transform:uppercase;margin-bottom:6px;">Selected Turns (2 / 2)</div>
+        <div class="turn-row"><span class="chk">✓</span><div><b>Prompt #1</b> · <span style="color:#64748b">Derive scaled dot-product attention…</span></div></div>
+        <div class="turn-row"><span class="chk">✓</span><div><b>Assistant #2</b> · <span style="color:#4f46e5;font-weight:600">8 eq · 2 tbl · 1 code · 4 cite</span></div></div>
+      </div>
+
+      <div>
+        <div class="cta-row">
+          <div class="btn-s">Copy Clean</div>
+          <div class="btn-p">Export .docx (OMML)</div>
+        </div>
+        <div style="text-align:center;font-size:11px;color:#64748b;margin-top:8px;">0 bytes leave your browser · Native Word Equation Objects</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ftr">
+    <div class="ftr-left">
+      <span><span class="ck">✓</span>Editable Word OMML Equations</span>
+      <span><span class="ck">✓</span>Booktabs LaTeX &amp; Bibliography</span>
+      <span><span class="ck">✓</span>Obsidian YAML + Normalized $Math$</span>
+      <span><span class="ck">✓</span>100% Local · Zero Tracking</span>
+    </div>
+    <span>Chrome · Firefox · Edge</span>
+  </div>
+</div>
+</body></html>

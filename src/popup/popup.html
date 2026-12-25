@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TeXClip — AI Chat to Word &amp; LaTeX Exporter</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="brand">
+        <div class="logo-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 64 64" fill="none">
+            <rect width="64" height="64" rx="16" fill="url(#g1)"/>
+            <path d="M16 20H40M28 20V46" stroke="#FFFFFF" stroke-width="5.5" stroke-linecap="round"/>
+            <path d="M38 30L48 44M48 30L38 44" stroke="#38BDF8" stroke-width="5" stroke-linecap="round"/>
+            <defs>
+              <linearGradient id="g1" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#4F46E5"/>
+                <stop offset="1" stop-color="#1E1B4B"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-row">
+            <span class="brand-name">TeXClip</span>
+            <span id="tier-badge" class="badge badge-free">FREE</span>
+          </div>
+          <div class="brand-sub">100% Local · Zero Backend</div>
+        </div>
+      </div>
+      <div class="header-actions">
+        <span id="platform-pill" class="platform-pill">Detecting…</span>
+        <button id="btn-license-toggle" class="icon-btn" title="Pro License &amp; Settings" aria-label="License">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <section id="license-drawer" class="drawer hidden">
+      <div class="drawer-head">
+        <strong>TeXClip Pro License</strong>
+        <span class="price-chip">$15 lifetime</span>
+      </div>
+      <p class="drawer-desc">Unlock unlimited full-thread Word (<code>.docx</code> native OMML equations), publication LaTeX (<code>.tex</code>), and custom preambles.</p>
+      <div id="license-active-view" class="hidden">
+        <div class="pro-active-box">
+          <span>✓ Pro license active on this browser</span>
+          <button id="btn-deactivate" class="link-btn danger">Deactivate</button>
+        </div>
+      </div>
+      <div id="license-form-view" class="license-input-row">
+        <input id="license-key-input" type="text" placeholder="Paste Creem license key…" autocomplete="off" />
+        <button id="btn-activate" class="btn btn-primary btn-sm">Activate</button>
+      </div>
+      <div class="drawer-footer">
+        <a id="checkout-link" href="https://www.creem.io/payment/prod_texclip_pro_lifetime" target="_blank" rel="noopener noreferrer">Get TeXClip Pro ($15 one-time) →</a>
+        <span id="license-msg" class="license-msg"></span>
+      </div>
+    </section>
+
+    <section id="status-banner" class="banner hidden"></section>
+
+    <section class="stats-bar" aria-label="Detected elements">
+      <div class="stat-card"><span class="stat-val" id="stat-eq">0</span><span class="stat-lbl">Equations</span></div>
+      <div class="stat-card"><span class="stat-val" id="stat-tbl">0</span><span class="stat-lbl">Tables</span></div>
+      <div class="stat-card"><span class="stat-val" id="stat-code">0</span><span class="stat-lbl">Code</span></div>
+      <div class="stat-card"><span class="stat-val" id="stat-cite">0</span><span class="stat-lbl">Citations</span></div>
+    </section>
+
+    <section class="format-section">
+      <div class="section-label">Export Format</div>
+      <div class="format-tabs" role="tablist">
+        <button class="fmt-tab active" data-format="docx" role="tab" aria-selected="true">
+          <span class="fmt-title">Word .docx</span>
+          <span class="fmt-sub">Editable OMML</span>
+        </button>
+        <button class="fmt-tab" data-format="tex" role="tab" aria-selected="false">
+          <span class="fmt-title">LaTeX .tex</span>
+          <span class="fmt-sub">Overleaf Ready</span>
+        </button>
+        <button class="fmt-tab" data-format="md" role="tab" aria-selected="false">
+          <span class="fmt-title">Obsidian .md</span>
+          <span class="fmt-sub">YAML + $Math$</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="turns-section">
+      <div class="turns-header">
+        <div class="section-label">Messages (<span id="selected-count">0</span>/<span id="total-count">0</span>)</div>
+        <div class="turns-controls">
+          <button id="btn-select-latest" class="mini-btn">Latest</button>
+          <button id="btn-select-assistant" class="mini-btn">Assistant</button>
+          <button id="btn-select-all" class="mini-btn">All <span class="pro-dot">PRO</span></button>
+        </div>
+      </div>
+      <div id="turns-list" class="turns-list">
+        <div class="empty-state">Scanning active tab for ChatGPT, Claude, or Perplexity thread…</div>
+      </div>
+    </section>
+
+    <section class="options-row">
+      <label class="checkbox-pill">
+        <input type="checkbox" id="opt-citations" checked />
+        <span>Citations</span>
+      </label>
+      <label class="checkbox-pill">
+        <input type="checkbox" id="opt-metadata" checked />
+        <span>Title &amp; Meta</span>
+      </label>
+      <label class="checkbox-pill">
+        <input type="checkbox" id="opt-numbered" checked />
+        <span>Numbered Eqs</span>
+      </label>
+    </section>
+
+    <footer class="actions">
+      <button id="btn-copy" class="btn btn-secondary">
+        <span>Copy Clean</span>
+      </button>
+      <button id="btn-export" class="btn btn-primary">
+        <span id="btn-export-label">Export .docx</span>
+      </button>
+    </footer>
+    <div class="quota-bar">
+      <span id="quota-text">Free: unlimited single-turn copy · 3 file exports/day</span>
+    </div>
+  </div>
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

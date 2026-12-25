@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="32" y1="24" x2="480" y2="488" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#4F46E5"/>
+      <stop offset="55%" stop-color="#312E81"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </linearGradient>
+    <linearGradient id="cyan" x1="250" y1="210" x2="430" y2="410" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#22D3EE"/>
+    </linearGradient>
+    <linearGradient id="shine" x1="0" y1="0" x2="512" y2="260" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect x="24" y="24" width="464" height="464" rx="112" fill="url(#bg)"/>
+  <rect x="24" y="24" width="464" height="464" rx="112" fill="url(#shine)"/>
+  <rect x="30" y="30" width="452" height="452" rx="106" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="4"/>
+
+  <!-- Subtle document corner accent -->
+  <path d="M116 124H296" stroke="#FFFFFF" stroke-width="34" stroke-linecap="round"/>
+  <path d="M206 124V386" stroke="#FFFFFF" stroke-width="34" stroke-linecap="round"/>
+
+  <!-- Crisp geometric X / Math accent in luminous sky-cyan -->
+  <path d="M292 224L398 378" stroke="url(#cyan)" stroke-width="32" stroke-linecap="round"/>
+  <path d="M398 224L292 378" stroke="url(#cyan)" stroke-width="32" stroke-linecap="round"/>
+
+  <!-- Precision corner spark representing clean TeX -> Word transform -->
+  <circle cx="394" cy="128" r="20" fill="#38BDF8"/>
+</svg>
