@@ -1,8 +1,13 @@
 # TeXClip — AI Chat to Word & LaTeX Exporter
 
-**100% browser-local Manifest V3 extension** for **Chrome, Firefox, and Edge** that exports **ChatGPT**, **Claude**, and **Perplexity** conversations into **editable Microsoft Word (`.docx` OMML) equations**, **publication-ready LaTeX (`.tex`)**, and **Obsidian Markdown (`.md`)**—with zero backend and zero data leaving your device.
+[![Free Web Cleaner](https://img.shields.io/badge/Try%20Online-Free%20AI%20LaTeX%20Cleaner-0f766e?style=flat-square)](https://citeflow-web-hub.vercel.app/tools/ai-latex-word-cleaner)
+[![Booktabs Generator](https://img.shields.io/badge/Try%20Online-CSV%20to%20LaTeX%20Booktabs-1d4ed8?style=flat-square)](https://citeflow-web-hub.vercel.app/tools/csv-to-latex-booktabs)
 
-![TeXClip Hero](store-assets/01-hero.png)
+![TeXClip Live AI LaTeX to Word & Clean .tex Demo](assets/demo.gif)
+
+**100% browser-local Manifest V3 extension** for **Chrome, Firefox, and Edge** that exports **ChatGPT**, **Claude**, **DeepSeek**, and **Perplexity** conversations into **editable Microsoft Word (`.docx` OMML) equations**, **publication-ready LaTeX (`.tex`)**, and **Obsidian Markdown (`.md`)**—with zero backend and zero data leaving your device.
+
+> **Try it instantly in your browser (no install, no login):** [AI Chat LaTeX → Word & Clean `.tex` Cleaner](https://citeflow-web-hub.vercel.app/tools/ai-latex-word-cleaner) · [CSV/Markdown → LaTeX Booktabs Generator](https://citeflow-web-hub.vercel.app/tools/csv-to-latex-booktabs) · [All CiteFlow Tools](https://citeflow-web-hub.vercel.app)
 
 ## Why TeXClip?
 
