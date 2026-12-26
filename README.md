@@ -33,6 +33,8 @@ Standard copy-paste from AI chat interfaces breaks mathematical notation, collap
 
 Pro licenses are verified directly against Creem's public client API (`https://api.creem.io/v1/client/licenses/*`) with zero API key bundled in the extension.
 
+Buy TeXClip Pro: [Lifetime $15](https://www.creem.io/payment/prod_2qJAYnWdqCOfSoBs7Z5G8l)
+
 ## Install from GitHub Releases
 
 Download the pre-built MV3 package from the [Releases](https://github.com/hakuitachi/texclip/releases) page:
