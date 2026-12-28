@@ -38,8 +38,8 @@ Buy TeXClip Pro: [Lifetime $15](https://www.creem.io/payment/prod_2qJAYnWdqCOfSo
 ## Install from GitHub Releases
 
 Download the pre-built MV3 package from the [Releases](https://github.com/hakuitachi/texclip/releases) page:
-- **Chrome / Edge / Brave:** Download `texclip-v1.0.1-chrome.zip`, unzip, open `chrome://extensions`, enable **Developer mode**, and click **Load unpacked**.
-- **Firefox:** Download `texclip-v1.0.1-firefox.zip`, open `about:debugging#/runtime/this-firefox`, and click **Load Temporary Add-on** (or install from Firefox Add-ons once published).
+- **Chrome / Edge / Brave:** Download `texclip-v1.0.2-chrome.zip`, unzip, open `chrome://extensions`, enable **Developer mode**, and click **Load unpacked**.
+- **Firefox:** Download `texclip-v1.0.2-firefox.zip`, open `about:debugging#/runtime/this-firefox`, and click **Load Temporary Add-on** (or install from Firefox Add-ons once published).
 
 ## Build & Test Locally
 
@@ -51,8 +51,8 @@ pnpm run build
 ```
 
 Build outputs:
-- `dist-chrome/` + `releases/texclip-v1.0.1-chrome.zip`
-- `dist-firefox/` + `releases/texclip-v1.0.1-firefox.zip`
+- `dist-chrome/` + `releases/texclip-v1.0.2-chrome.zip`
+- `dist-firefox/` + `releases/texclip-v1.0.2-firefox.zip`
 
 ## Privacy
 

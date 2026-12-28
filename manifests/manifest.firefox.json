@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "TeXClip — AI Chat to Word & LaTeX Exporter",
   "short_name": "TeXClip",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "100% local AI chat exporter for ChatGPT, Claude & Perplexity. Lossless editable Word (.docx OMML) equations, LaTeX (.tex) & Obsidian (.md).",
   "permissions": [
     "activeTab",

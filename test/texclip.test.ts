@@ -270,3 +270,28 @@ test("7. Creem License Manager HTTP contract & Free/Pro entitlement gating", asy
     server.close();
   }
 });
+
+test("8. Creem client default fetch is not invoked with the client as `this` (Illegal invocation)", async () => {
+  const { CreemLicenseClient } = await import("../src/license/creemClient.js");
+  const original = globalThis.fetch;
+  let seenThis: unknown = "unset";
+  globalThis.fetch = function (this: unknown) {
+    seenThis = this;
+    if (this !== undefined && this !== globalThis) {
+      throw new TypeError("Failed to execute 'fetch' on 'Window': Illegal invocation");
+    }
+    return Promise.resolve(new Response(JSON.stringify({
+      status: "active",
+      product_id: "prod_2qJAYnWdqCOfSoBs7Z5G8l",
+      instance: { id: "inst_bind", status: "active" },
+    }), { status: 200 }));
+  } as typeof fetch;
+  try {
+    const client = new CreemLicenseClient({ apiBaseUrl: "https://api.creem.io" });
+    const res = await client.activate("TEST-KEY", "TeXClip Browser");
+    assert.equal(res.ok, true);
+    assert.ok(seenThis === undefined || seenThis === globalThis);
+  } finally {
+    globalThis.fetch = original;
+  }
+});
